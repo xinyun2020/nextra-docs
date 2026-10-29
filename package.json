@@ -8,6 +8,7 @@
   "scripts": {
     "postinstall": "node patches/fix-nextra-webpack.js",
     "dev": "ts-node src/scripts/generateNotesData.ts && ts-node src/scripts/generateRss.ts && ts-node src/scripts/generateZhRoutes.ts && next dev",
+    "test": "node --test",
     "build": "ts-node src/scripts/generateNotesData.ts && ts-node src/scripts/generateRss.ts && ts-node src/scripts/generateZhRoutes.ts && next build",
     "start": "next start"
   },

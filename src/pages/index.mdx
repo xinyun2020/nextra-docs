@@ -1,43 +1,12 @@
 import HomePage from '../components/HomePage/HomePage';
-import fs from 'fs';
+import { collectNotes } from '../lib/collectNotes';
 import path from 'path';
-import matter from 'gray-matter';
 
 export const getStaticProps = () => {
-  const NOTE_DIRECTORIES = ['literature-notes', 'permanent-notes'];
-  const pagesDir = path.join(process.cwd(), 'src', 'pages');
-  const allNotes = [];
-
-  NOTE_DIRECTORIES.forEach(dirName => {
-    const dirPath = path.join(pagesDir, dirName);
-    try {
-      // .zh.mdx siblings are locale variants of their base note, not separate posts
-      const files = fs.readdirSync(dirPath).filter(f => (f.endsWith('.mdx') || f.endsWith('.md')) && !/\.zh\.mdx$/.test(f));
-      files.forEach(file => {
-        const filePath = path.join(dirPath, file);
-        const content = fs.readFileSync(filePath, 'utf8');
-        const { data: frontmatter } = matter(content);
-        const filename = file.replace(/\.mdx?$/, '');
-
-        const title = frontmatter.title || filename.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-        // undated notes fall back to file mtime, never today's date (fabricates recency)
-        const date = frontmatter.date || fs.statSync(filePath).mtime.toISOString().split('T')[0];
-        const description = frontmatter.description || '';
-
-        allNotes.push({
-          title,
-          path: `/${dirName}/${filename}`,
-          category: dirName.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' '),
-          date,
-          description
-        });
-      });
-    } catch {}
-  });
-
   return {
     props: {
-      allNotes: allNotes.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+      // undated notes are skipped (no mtime fallback) — see src/lib/collectNotes.js
+      allNotes: collectNotes({ pagesDir: path.join(process.cwd(), 'src', 'pages') })
     }
   };
 };
