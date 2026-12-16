@@ -14,8 +14,9 @@ import { MY } from "../constants.ts";
 <div className="border-b border-black dark:border-white pb-2 mb-4">
 <div className="flex flex-col md:flex-row gap-3 justify-between items-start md:items-end">
 <div>
-  <h1 className="text-4xl font-bold tracking-tight mb-0.5 italic" style={{ fontFamily: 'IBM Plex Mono, monospace' }}>{"Alice Zhang"}</h1>
-  <div className="text-xs font-mono opacity-60">Software Engineer · AI Systems</div>
+  <h1 className="text-4xl font-bold tracking-tight mb-0.5 italic" style={{ fontFamily: 'IBM Plex Mono, monospace' }}>{"Xinyun (Alice) Zhang"}</h1>
+  <div className="text-xs font-mono opacity-60">AI-native Senior Software Engineer · Agent Orchestration, LLM Evaluation, Platform Engineering</div>
+  <div className="text-xs font-mono opacity-60">Melbourne, Australia</div>
 </div>
 
 <div className="flex flex-col gap-0.5 text-xs font-mono md:text-right">
@@ -38,7 +39,7 @@ import { MY } from "../constants.ts";
 {/* Summary Section */}
 <div className="mb-6">
 <h2 className="text-base font-bold uppercase tracking-wider border-b border-black dark:border-white pb-1 mb-2">Professional Summary</h2>
-<p className="text-sm text-left leading-relaxed">{"Software engineer with "}{new Date().getFullYear() - 0x7E3}{"+ years of experience in full-stack development and AI systems. Currently focused on building evaluation pipelines, automated quality gates, and developer tools that make AI products reliable at scale. Previously delivered revenue-generating analytics platforms and large-scale frontend migrations. TypeScript, Golang, Python, React, GraphQL, gRPC. Master of Data Science (ML/NLP), University of Melbourne."}</p>
+<p className="text-sm text-left leading-relaxed">{"Senior software engineer building AI-enabled workflow platforms and the evaluation and delivery systems that make them reliable. Experience spans tool-using agents, repeatable regression testing, CI/CD, and customer-facing integrations across Go and TypeScript services. Master of Data Science."}</p>
 </div>
 
 {/* Professional Experience Section */}
@@ -55,10 +56,12 @@ import { MY } from "../constants.ts";
 />
 
 <div className="text-sm text-left leading-relaxed">
-- Built **LLM evaluation pipeline** from zero — mined production executions, clustered by pattern, curated golden scenarios per cluster. 4 deterministic scorers, regression detection across branches, self-healing loop that compounds quality automatically. Gates every prompt change before shipping.
-- Defined **typed inter-agent contracts** (JSON schema at handoff boundaries) and compound dataset generation from production failures. Team went from "try and see" to "prove it improved or it doesn't merge."
-- Led **automated code review agent** — CI/CD-triggered parallel reviewers (security, performance, correctness), multi-model routing, severity-rated findings on every PR before humans look.
-- Coordinating **4 teams** shipping AI workflow automation end-to-end (Golang, GraphQL, gRPC, React).
+- Built an LLM evaluation pipeline for natural-language workflow generation, pairing curated workflow scenarios with deterministic and model-based scoring to expose regressions and false passes before rollout decisions.
+- Led cross-functional engineering delivery for an early-access AI workflow creation capability, coordinating product, security and platform dependencies so administrators could generate and validate workflow drafts.
+- Co-built AI-assisted code review in GitHub Actions across multiple repositories, adding onboarding checks that validate ownership and reject invalid source references before generating review context.
+- Implemented Microsoft Teams ticket notifications and ticket-creation feedback across the integration runtime and admin experience, adding retry and deduplication safeguards for channel delivery.
+- Restored a workflow-generation path after a cross-service GraphQL contract change and added a scheduled schema-drift check, giving dependent teams a repeatable way to detect breaking changes.
+- Contributed to the October 2025 general availability of Zendesk Action Builder and Action Flows, enabling administrators to automate workflows across Zendesk and connected systems.
 </div>
 
 <CvStringToBadges items="TypeScript, Golang, Python, React, GraphQL, gRPC, Claude Agent SDK, LLM Evaluation, Docker, Kubernetes, AWS" />
@@ -73,11 +76,9 @@ import { MY } from "../constants.ts";
 />
 
 <div className="text-sm text-left leading-relaxed">
-- Led **Vue 2 to Vue 3 + Vite migration** across **200+ components**, architected reusable component system and headless design library.
-- Delivered internal analytics dashboard projected to generate **$175K annual revenue**, used by **hundreds of staff**.
-- Implemented secure data pipelines with AWS Blob Storage, Java-based decryption, and schema validation.
-- Optimized CI/CD infrastructure using GitLab, Docker, and OpenShift.
-- Mentored team on engineering best practices and facilitated technical decisions.
+- Led a Vue 2 to Vue 3 and Vite migration, introducing reusable composables and components to standardise frontend development across application screens.
+- Delivered a claims analytics dashboard and secure, schema-validated data ingestion, giving operations staff a single place to see and investigate processing activity.
+- Improved deployment workflows with GitLab CI/CD, Docker and OpenShift and mentored teammates on implementation and technical decisions.
 </div>
 
 <CvStringToBadges items="TypeScript, Java, Golang, Vue, Vite, GraphQL, Tailwind CSS, GitLab, Docker, Azure" />
@@ -86,16 +87,14 @@ import { MY } from "../constants.ts";
 <div className="border-l border-black dark:border-white pl-3">
 <CvLabelWithTime
   label={
-    "Software Engineer, IPIC Pty Ltd, George & Matilda, VIC, Australia"
+    "Junior Software Engineer, George & Matilda Eyecare, VIC, Australia"
   }
-  time={"Sep 2021 - Nov 2023"}
+  time={"Jan 2022 - Nov 2023"}
 />
 
 <div className="text-sm text-left leading-relaxed">
-- Developed finance investigation portal reducing unresolved issues by **80%**, decreasing resolution time from **8 months to 3 weeks**.
-- Built React clinical appointment system with GraphQL/Prisma/tRPC backend and custom design system.
-- Managed CI/CD pipelines using Bitbucket and Docker.
-- Partnered with finance, product, and design teams to align solutions with business objectives.
+- Built a finance investigation portal covering UI, API design and case tracking, giving the finance team a shared workflow for investigating and resolving exceptions.
+- Developed a clinical appointment application with React and a typed GraphQL backend, consolidating scheduling workflows in an application with reusable UI components.
 </div>
 
 <CvStringToBadges items="TypeScript, React, Next.js, GraphQL, tRPC, Prisma, Tailwind CSS, Storybook, Docker" />
@@ -112,6 +111,14 @@ import { MY } from "../constants.ts";
 
 <CvStringToBadges items="Data Analysis, System Maintenance, Requirements Gathering, Agile" />
 </div>
+</div>
+</div>
+
+{/* Selected Independent Project Section */}
+<div className="mb-6">
+<h2 className="text-base font-bold uppercase tracking-wider border-b border-black dark:border-white pb-1 mb-2">Selected Independent Project</h2>
+<div className="text-sm text-left leading-relaxed">
+- Designed a multi-agent engineering harness that separates implementation from independent verification, checks evidence before marking work complete, and routes high-impact actions to human approval.
 </div>
 </div>
 
